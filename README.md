@@ -72,10 +72,13 @@ Support URL:
 https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/support.html
 
 Privacy Policy URL:
-https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/privacy.html
+https://nofendermatt.github.io/Enterprise-investor-game/privacy.html
+
+Terms of Use URL:
+https://nofendermatt.github.io/Enterprise-investor-game/terms.html
 ```
 
-The in-app Settings screen currently points to `https://empireinvestor.app/privacy` and `https://empireinvestor.app/terms`. Point that domain at these pages (or update `SettingsLinks` in `SettingsView.swift`) before App Store submission.
+In-app Settings (`SettingsLinks` in `SettingsView.swift`) points at the GitHub Pages URLs above.
 
 ## Before publishing
 
