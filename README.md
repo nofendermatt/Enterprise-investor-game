@@ -1,40 +1,60 @@
 # Empire Investor website
 
-A lightweight GitHub Pages website for the **Empire Investor** iOS game.
+A lightweight GitHub Pages site for the **Empire Investor** iOS game — marketing, player guide, support, and legal pages. No framework or build step.
 
-It includes:
+## Pages
 
-- Marketing page
-- Support page
-- Privacy Policy
-- Custom 404 page
-- Responsive styling
-- No framework or build step
+| Page | File | Purpose |
+|------|------|---------|
+| Home | `index.html` | Marketing landing page with hero, features, and App Store CTA |
+| How to Play | `how-to-play.html` | Game guide — tabs, objectives, investing, dividends, tips |
+| Support | `support.html` | Contact email and FAQ |
+| Privacy Policy | `privacy.html` | Data practices for App Store and in-app Settings link |
+| Not found | `404.html` | Custom 404 page |
+
+Shared styling lives in `styles.css`. Brand images are in `images/` (copied from the iOS project).
 
 ## Files
 
 ```text
 .
 ├── index.html
+├── how-to-play.html
 ├── support.html
 ├── privacy.html
 ├── 404.html
 ├── styles.css
+├── images/
+│   ├── app-icon.png      # App Store icon (1024×1024)
+│   ├── hero-banner.png   # Marketing hero background
+│   ├── splash.png        # Splash / phone showcase
+│   └── promo-icon.png    # Callout icon
 ├── .nojekyll
 └── README.md
 ```
 
+### Image sources
+
+Images are copied from the main iOS repo when updating the site:
+
+```bash
+# From stockexchange/ios/
+cp EmpireInvestor/EmpireInvestor/Assets.xcassets/AppIcon.appiconset/1024.png \
+   GithubPages/Enterprise-investor-game/images/app-icon.png
+cp stort-bilde.png GithubPages/Enterprise-investor-game/images/hero-banner.png
+cp splash.png GithubPages/Enterprise-investor-game/images/splash.png
+cp ios-app.png GithubPages/Enterprise-investor-game/images/promo-icon.png
+```
+
 ## Publish with GitHub Pages
 
-1. Add all files to the root of your public repository.
-2. Open the repository on GitHub.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose the `main` branch and `/ (root)`.
-6. Click **Save**.
-7. Wait for GitHub to publish the site.
+1. Push all files to the root of the public repository (`Enterprise-investor-game` or your Pages repo).
+2. On GitHub: **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Choose the `main` branch and `/ (root)`.
+5. Click **Save** and wait for the site to build.
 
-The project URL normally has this format:
+Default URL format:
 
 ```text
 https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/
@@ -42,7 +62,7 @@ https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/
 
 ## App Store Connect URLs
 
-Replace the example username and repository name:
+Replace the placeholders with your live Pages URL (or custom domain):
 
 ```text
 Marketing URL:
@@ -55,34 +75,33 @@ Privacy Policy URL:
 https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY-NAME/privacy.html
 ```
 
+The in-app Settings screen currently points to `https://empireinvestor.app/privacy` and `https://empireinvestor.app/terms`. Point that domain at these pages (or update `SettingsLinks` in `SettingsView.swift`) before App Store submission.
+
 ## Before publishing
 
-Review these items:
+- Confirm `post@fenne.com` is the correct support and privacy contact.
+- Keep the privacy policy aligned with App Store privacy answers and actual app behavior.
+- Document **Google AdMob** (rewarded + interstitial ads) and **Google UMP** consent — already described in `privacy.html`.
+- Confirm local-only save data (SwiftData on device; no gameplay backend).
+- In-app purchases are not wired yet — update the policy if that changes.
+- Replace **Coming soon on the App Store** with a real App Store link in `index.html` when the app is live.
+- Update the copyright line in page footers if the legal entity name differs.
 
-- Confirm that `post@fenne.com` is the support email you want to publish.
-- Confirm that the privacy policy matches the app's actual data practices.
-- Name every advertising, analytics and crash-reporting SDK used by the app.
-- Confirm whether progress is stored only on the device or also synced to a server/cloud service.
-- Confirm whether the app contains in-app purchases.
-- Update the copyright owner if it should show a company or another legal name.
-- Replace “Coming soon” with an App Store link after the app is live.
-- Keep the App Store privacy answers consistent with the published Privacy Policy.
+## Privacy policy summary
 
-## Important privacy note
+`privacy.html` reflects the current app design:
 
-The included privacy page is a starter based on the following assumptions:
+- No user account required.
+- Player name and progress stored locally on device.
+- No developer-operated server receiving gameplay data.
+- Optional Google AdMob ads (rewarded and return interstitial) with UMP consent where required.
+- Apple would handle payment processing for any future in-app purchases.
 
-- No user account is required.
-- Player name and game progress are stored locally.
-- The developer does not operate a server that receives gameplay data.
-- Optional rewarded advertising may be present.
-- Apple handles payment processing for any in-app purchases.
-
-Edit the policy before publication if any assumption is incorrect. This template is not legal advice.
+This is not legal advice — have a lawyer review before launch if needed.
 
 ## Local preview
 
-You can open `index.html` directly in a browser, or run a small local web server:
+From this directory:
 
 ```bash
 python3 -m http.server 8000
@@ -91,12 +110,15 @@ python3 -m http.server 8000
 Then open:
 
 ```text
-http://localhost:8000
+http://localhost:8000/
+http://localhost:8000/how-to-play.html
+http://localhost:8000/support.html
+http://localhost:8000/privacy.html
 ```
 
 ## Updating the App Store button
 
-After the app is published, replace:
+After the app is on the App Store, replace both **Coming soon** buttons in `index.html`:
 
 ```html
 <span class="button button-primary">Coming soon on the App Store</span>
@@ -111,5 +133,3 @@ with:
   Download on the App Store
 </a>
 ```
-
-Do this in `index.html`.
